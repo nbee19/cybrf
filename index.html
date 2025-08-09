@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FBI Cybercrime Report - Case CRY21548701245FBI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #002868;
+            --secondary-blue: #003366;
+            --accent-red: #BF0A30;
+            --light-gray: #f5f5f5;
+            --medium-gray: #e0e0e0;
+            --dark-gray: #333;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-gray);
+            color: var(--dark-gray);
+            line-height: 1.6;
+            position: relative;
+        }
+
+        .watermark {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.03;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+        }
+
+        .watermark::before {
+            content: "FBI CONFIDENTIAL";
+            font-size: 10rem;
+            font-weight: bold;
+            color: var(--primary-blue);
+            transform: rotate(-45deg);
+            white-space: nowrap;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            border: 1px solid var(--medium-gray);
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            border-bottom: 4px solid var(--accent-red);
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .fbi-seal {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--primary-blue);
+            font-size: 1.5rem;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+            border: 2px solid var(--accent-red);
+        }
+
+        .fbi-seal i {
+            font-size: 2.5rem;
+            color: var(--accent-red);
+        }
+
+        .report-content {
+            padding: 40px;
+        }
+
+        .case-banner {
+            background: #e8f4fc;
+            border-left: 5px solid var(--primary-blue);
+            padding: 25px;
+            margin-bottom: 30px;
+            border-radius: 0 5px 5px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .case-number {
+            font-size: 2rem;
+            color: var(--primary-blue);
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .case-date {
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        .case-status {
+            display: flex;
+            align-items: center;
+            background: var(--danger);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .case-status i {
+            margin-right: 8px;
+        }
+
+        .subject-info {
+            background: #f9f9f9;
+            border: 1px solid var(--medium-gray);
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .subject-info h2 {
+            color: var(--primary-blue);
+            margin-bottom: 25px;
+            font-size: 2rem;
+            border-bottom: 2px solid var(--primary-blue);
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .subject-info h2 i {
+            margin-right: 15px;
+            color: var(--accent-red);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+        }
+
+        .info-label i {
+            margin-right: 8px;
+            color: var(--primary-blue);
+            width: 20px;
+            text-align: center;
+        }
+
+        .info-value {
+            font-size: 1.15rem;
+            color: var(--dark-gray);
+            padding: 12px 15px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .case-details {
+            background: white;
+            border: 1px solid var(--medium-gray);
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .case-details h3 {
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            border-bottom: 2px solid var(--primary-blue);
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .case-details h3 i {
+            margin-right: 15px;
+            color: var(--accent-red);
+        }
+
+        .detail-item {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 5px;
+            border-left: 4px solid var(--primary-blue);
+        }
+
+        .detail-title {
+            font-weight: bold;
+            color: var(--primary-blue);
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .detail-content {
+            color: #555;
+        }
+
+        .warning-section {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .warning-icon {
+            font-size: 2rem;
+            color: #856404;
+            margin-right: 20px;
+            margin-top: 5px;
+        }
+
+        .warning-content h3 {
+            color: #856404;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .warning-content p {
+            margin-bottom: 10px;
+            color: #856404;
+        }
+
+        .security-notice {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .security-icon {
+            font-size: 2rem;
+            color: #721c24;
+            margin-right: 20px;
+            margin-top: 5px;
+        }
+
+        .security-content h3 {
+            color: #721c24;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .security-content p {
+            margin-bottom: 10px;
+            color: #721c24;
+        }
+
+        .footer {
+            background: var(--primary-blue);
+            color: white;
+            text-align: center;
+            padding: 30px;
+            font-size: 0.95rem;
+            border-top: 4px solid var(--accent-red);
+        }
+
+        .footer-links {
+            margin: 15px 0;
+        }
+
+        .footer-links a {
+            color: #4da6ff;
+            text-decoration: none;
+            margin: 0 15px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        .classification {
+            display: inline-block;
+            background: var(--accent-red);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .fbi-seal {
+                position: static;
+                margin: 0 auto 20px;
+            }
+            
+            .report-content {
+                padding: 20px;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .case-banner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .case-status {
+                margin-top: 15px;
+            }
+        }
+
+        .print-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s;
+            z-index: 100;
+        }
+
+        .print-btn:hover {
+            background: var(--secondary-blue);
+            transform: scale(1.1);
+        }
+
+        @media print {
+            .print-btn {
+                display: none;
+            }
+            
+            .container {
+                box-shadow: none;
+                border: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="watermark"></div>
+    
+    <div class="container">
+        <div class="header">
+            <div class="fbi-seal">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <h1>Cybercrime Report</h1>
+            <p>Federal Bureau of Investigation • Cyber Division</p>
+        </div>
+
+        <div class="report-content">
+            <div class="case-banner">
+                <div>
+                    <div class="case-number">Case # CRY21548701245FBI</div>
+                    <div class="case-date">Report Date: <span id="currentDate"></span></div>
+                </div>
+                <div class="case-status">
+                    <i class="fas fa-exclamation-circle"></i> Active Investigation
+                </div>
+            </div>
+
+            <div class="subject-info">
+                <h2><i class="fas fa-user-secret"></i> Subject Information</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label"><i class="fas fa-id-card"></i> Full Name</div>
+                        <div class="info-value">Eyamin Ali</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label"><i class="fas fa-mobile-alt"></i> Mobile Number</div>
+                        <div class="info-value">+91 9101760820</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label"><i class="fas fa-map-marker-alt"></i> Address</div>
+                        <div class="info-value">Baligaon, Nagaon, Assam, India</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label"><i class="fas fa-mail-bulk"></i> Postal Code</div>
+                        <div class="info-value">782144</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="case-details">
+                <h3><i class="fas fa-folder-open"></i> Case Details</h3>
+                <div class="detail-item">
+                    <div class="detail-title">Jurisdiction</div>
+                    <div class="detail-content">Federal Bureau of Investigation - Cyber Division</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-title">Case Type</div>
+                    <div class="detail-content">Cybercrime Investigation</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-title">Lead Agent</div>
+                    <div class="detail-content">Special Agent J. Reynolds</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-title">Field Office</div>
+                    <div class="detail-content">FBI Washington Field Office</div>
+                </div>
+            </div>
+
+            <div class="warning-section">
+                <div class="warning-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="warning-content">
+                    <h3>Official Notice</h3>
+                    <p>This individual is currently under investigation by the FBI Cyber Division for alleged involvement in cybercriminal activities.</p>
+                    <p>All information contained in this report is confidential and intended for authorized law enforcement personnel only.</p>
+                    <p>Unauthorized distribution or use of this information is strictly prohibited and may violate federal law.</p>
+                </div>
+            </div>
+
+            <div class="security-notice">
+                <div class="security-icon">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <div class="security-content">
+                    <h3>Security Classification</h3>
+                    <p>This document is classified as LAW ENFORCEMENT SENSITIVE and contains information exempt from public disclosure under 5 U.S.C. § 552(b)(7).</p>
+                    <p>Access to this report is restricted to individuals with appropriate security clearance and a legitimate need-to-know.</p>
+                    <p>Any unauthorized disclosure may result in administrative, civil, or criminal penalties.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Federal Bureau of Investigation • Cyber Division • Washington, D.C.</p>
+            <div class="footer-links">
+                <a href="#">www.fbi.gov</a>
+                <a href="#">www.ic3.gov</a>
+                <a href="#">Contact Us</a>
+            </div>
+            <p>© 2025 Federal Bureau of Investigation. All rights reserved.</p>
+            <div class="classification">LAW ENFORCEMENT SENSITIVE</div>
+        </div>
+    </div>
+
+    <button class="print-btn" onclick="window.print()" title="Print Report">
+        <i class="fas fa-print"></i>
+    </button>
+
+    <script>
+        // Set current date
+        document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+
+        // Add page number when printing
+        window.addEventListener('beforeprint', () => {
+            const footer = document.querySelector('.footer');
+            const pageCount = document.createElement('div');
+            pageCount.style.textAlign = 'center';
+            pageCount.style.marginTop = '10px';
+            pageCount.innerHTML = 'Page <span class="pageCounter"></span> of <span class="pageCount"></span>';
+            footer.appendChild(pageCount);
+        });
+
+        // Add security features
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.addEventListener('keydown', e => {
+            if (e.ctrlKey && (e.key === 'p' || e.key === 's')) {
+                e.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>
